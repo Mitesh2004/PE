@@ -1,0 +1,14 @@
+1. Package name should match the folder name (including uppercase and lowercase).
+2. The package statement must be at the top of the Java source file.
+3. The Main class should contain the main() method.
+4. Use the package name while executing the program.
+
+Example: package S1; → Folder name S1 → Run using java S1.Main.
+
+javac -d . *.java
+java S2.Main
+
+
+cd SADP&IOT
+javac PackageName/*.java
+java PackageName.Main
