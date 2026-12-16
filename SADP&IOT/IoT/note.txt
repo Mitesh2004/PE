@@ -1,1 +1,9 @@
+sudo apt update
+sudo apt install -y wget curl libfuse2t64
 
+
+cd ~/Downloads
+chmod +x arduino-ide_*.AppImage
+
+
+./arduino-ide_*.AppImage
