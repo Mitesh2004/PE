@@ -1,0 +1,60 @@
+git --version
+sudo systemctl status jenkins
+jenkins --version
+java -version
+apache2 -v
+
+sudo systemctl status apache2
+
+git ls-remote https://github.com/user/CI-Web-Project.git
+
+http://localhost:8080
+
+
+nano index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI Web Project</title>
+</head>
+<body>
+    <h1>Welcome to Continuous Integration</h1>
+    <p>Developed using Git and Jenkins.</p>
+</body>
+</html>
+
+git init
+git add .
+git commit -m "Init web project"
+git branch -M main
+
+git remote add origin https://github.com/Mitesh2004/CI-Web-Project.git
+git push -u origin main
+
+nano index.html
+<h1>My First CI Project Using Jenkins</h1>
+
+git add .
+git commit -m "Updated website"
+git push
+
+http://localhost:8080
+
+
+Create Jenkins Job
+New Item > Enter CI-Web-Project > Freestyle project > OK.
+
+Configure Git
+Source Code > Git > Repository URL
+
+Credentials: None (public repository).
+Branch Specifier > */main
+
+Configure Build
+ build step > Execute shell > ls -l cat index.html
+
+Save
+
+Execute Build
+ Build Now > Build History >latest build > Console Output
+
