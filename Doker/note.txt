@@ -7,3 +7,14 @@ http://localhost:8080).
 Containerize a basic application and deploy it using Docker.
 
 
+Slip: 2.1 — Docker and Containerization
+Task 1: Dockerfile Creation and Build
+Create a Dockerfile to containerize a simple HTML web page.
+The Dockerfile should use an nginx base image and copy the HTML page to the default directory served
+by nginx.
+Build the Docker image and tag it appropriately.
+Task 2: Running and Managing Containers
+Run the Docker container, mapping port 8080 on the host to the container's port 80.
+Confirm the web page is accessible through localhost:8080.
+Stop and remove the container after testing.
+
