@@ -1,0 +1,103 @@
+Part A: Offline Git Practical
+Task 1: Repository Setup and Initial Commit
+
+git --version
+sudo apt install git -y
+
+git config --global user.name "Mitesh"
+git config --global user.email "mitesh@gmail.com"
+
+mkdir Git-Practical
+cd Git-Practical
+
+git init
+git branch -M main
+
+nano project.md
+
+# Smart Home Automation System
+
+## Project Description
+A smart home automation system using ESP32 and IoT technology.
+
+## Features
+- Remote appliance control
+- Temperature monitoring
+- Wi-Fi communication
+
+
+git add project.md
+git commit -m "Initial commit"
+
+
+git branch feature-branch
+git switch feature-branch
+
+nano project.md
+
+## Additional Features
+- Automatic light control
+- Smart security monitoring
+- Real-time sensor monitoring
+
+git add project.md
+git commit -m "Added additional features"
+
+git switch main
+git merge feature-branch
+
+
+Part B: Create Local Remote Repository (Offline)
+cd ..
+
+git init --bare Git-Remote.git
+
+cd Git-Practical
+git remote add origin ../Git-Remote.git
+
+git push -u origin main
+
+
+Part C: Push to Actual GitHub Website (Internet Required)
+ Create GitHub repository
+Open: Create GitHub Repository
+
+Use these settings:
+Setting	Value
+Repository name	Git-Practical
+Visibility	Public
+README	Do not add
+.gitignore	None
+License	None
+Click Create repository.
+Step 15: Create Personal Access Token
+Open: GitHub Personal Access Tokens
+1. Select Fine-grained tokens.
+2. Click Generate new token.
+3. Token name: Debian-Git-Practical.
+4. Expiration: 30 days.
+5. Repository access: Only select repositories.
+6. Select Git-Practical.
+7. Repository permissions:
+   - Contents: Read and write.
+   - Metadata: Read-only.
+8. Click Generate token.
+9. Copy the token and keep it private
+
+git remote add github https://github.com/Mitesh2004/Git-Practical.git
+
+git push -u github main
+
+git push -u github feature-branch
+
+
+Part D: Final Verification
+
+git status
+git branch -a
+git remote -v.
+
+
+git log --oneline --graph --all
+
+

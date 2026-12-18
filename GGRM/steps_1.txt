@@ -1,0 +1,35 @@
+Step 1: Check your current repository
+Run:
+git status
+git branch -a
+git remote -v
+
+
+Step 2: Fetch GitHub changes
+git fetch github
+
+
+Step 3: Merge GitHub main into local main
+git switch main
+git merge github/main --allow-unrelated-histories
+
+
+Step 4: Push main to GitHub
+git push -u github main
+
+
+Step 5: Push feature-branch
+Run:
+git switch feature-branch
+git merge main
+
+
+Then:
+git push -u github feature-branch
+
+
+Step 6: Final verification
+git switch main
+git fetch github
+git branch -a
+git log --oneline --graph --all
