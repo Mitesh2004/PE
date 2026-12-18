@@ -1,0 +1,186 @@
+
+## **Step 1: Create a simple project**
+```
+mkdir Git-Branch-Practical
+cd Git-Branch-Practical
+```
+Create an HTML file:
+```
+nano index.html
+```
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Git Practical</title>
+</head>
+<body>
+    <h1>Welcome to Git Practical</h1>
+    <p>This is my first GitHub project.</p>
+</body>
+</html>
+
+
+
+## **Step 2: Initialize Git repository**
+```
+git init
+
+git config --global user.name "Mitesh Gorad"
+git config --global user.email "your-email@example.com"
+
+git branch -M main
+
+
+git status
+```
+
+## **Step 3: Commit the project**
+
+```
+git add .
+
+git commit -m "Initial project commit"
+```
+
+## **Step 4: Create a GitHub remote repository**
+
+1. Open [GitHub – Create a new repository](https://github.com/new?utm_source=chatgpt.com).
+2. Repository name: `Git-Branch-Practical`
+3. Select **Public** or Private.
+4. Do not initialize with README.
+5. Click **Create repository**.
+
+Connect your local repository to GitHub:
+
+```
+git remote add origin https://github.com/YOUR_USERNAME/Git-Branch-Practical.git
+
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+## **Step 5: Create a new branch**
+
+Create a branch named `feature`.
+
+```
+git branch feature
+
+git switch feature
+
+git branch
+```
+
+## **Step 6: Make changes in the new branch**
+
+Create a new file:
+
+```
+nano about.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Project</title>
+</head>
+<body>
+    <h1>About My Project</h1>
+    <p>This page was created in the feature branch.</p>
+</body>
+</html>
+
+git add .
+git commit -m "Added about page"
+```
+
+## **Step 7: Push the new branch to GitHub**
+
+```
+git push -u origin feature
+```
+
+## **Step 8: Merge feature branch into main**
+
+```
+git switch main
+
+git merge feature
+
+git push origin main
+```
+
+Merge completed
+
+## **Step 9: Display chronological commit history**
+
+```
+git log --reverse --oneline
+
+git log --graph --oneline --all --decorate
+```
+
+Example output:
+
+```
+a1b2c3d Initial project commit
+d4e5f6g Added about page
+```
+
+Your actual commit IDs will be different.
+
+## **Step 10: Pull changes to your local machine**
+
+```
+git pull origin main
+
+ls
+```
+
+## **Step 11: Verify repository status**
+
+```
+git status
+```
+
+Expected:
+
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+## **Important Git commands for practical examination**
+
+| Command                       | Purpose                      |
+| ----------------------------- | ---------------------------- |
+| `git init`                    | Initialize repository        |
+| `git add .`                   | Stage all files              |
+| `git commit -m "message"`     | Commit changes               |
+| `git remote add origin URL`   | Connect GitHub               |
+| `git push -u origin main`     | Push main branch             |
+| `git branch feature`          | Create branch                |
+| `git switch feature`          | Switch branch                |
+| `git merge feature`           | Merge branch                 |
+| `git log --reverse --oneline` | Chronological commit history |
+| `git pull origin main`        | Pull remote changes          |
+| `git status`                  | Check repository status      |
+
+## **Final practical workflow**
+
+**Create project and initialize Git**
+
+**Commit and push to GitHub**
+
+**Create feature branch and make changes**
+
+**Push feature branch**
+
+**Merge feature into main**
+
+**Display commit history and pull changes**
+
+**Let's perform it step by step.** Start with Step 1 and share your terminal output. I'll guide you through the next commands based on your actual output.
