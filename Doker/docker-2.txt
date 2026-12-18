@@ -1,0 +1,105 @@
+## **Task 1: Dockerfile Creation and Build**
+### **Step 1: Create a project directory**
+```
+mkdir Docker-Practical
+cd Docker-Practical
+```
+### **Step 2: Create an HTML file**
+```
+nano index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Practical</title>
+</head>
+<body>
+    <h1>Hello from Docker!</h1>
+    <p>My first Docker container using Nginx.</p>
+</body>
+</html>
+```
+### **Step 3: Create a Dockerfile**
+```
+nano Dockerfile
+
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+```
+
+**Explanation:**
+
+- `FROM nginx:latest` – Uses the Nginx base image.
+- `COPY` – Copies the HTML file into the Nginx web directory.
+- `EXPOSE 80` – Documents the container's web port.
+
+### **Step 4: Build the Docker image**
+```
+sudo docker build -t my-nginx-web:v1 .
+
+sudo docker images
+```
+Task 1 completed
+
+## **Task 2: Running and Managing Containers**
+
+### **Step 5: Run the Docker container**
+
+```
+sudo docker ps -a
+sudo ss -tulpn | grep :8080
+sudo docker rm -f hello-container
+
+sudo docker rm -f my-nginx-container 2>/dev/null || true
+
+sudo docker run -d -p 8080:80 --name my-nginx-container my-nginx-web:v1
+```
+
+**Explanation:**
+
+- `-d` – Runs in the background.
+- `-p 8080:80` – Maps host port 8080 to container port 80.
+- `--name` – Assigns a container name.
+- `my-nginx-web:v1` – Uses the created Docker image.
+
+### **Step 6: Check the running container**
+```
+sudo docker ps
+```
+
+### **Step 7: Test the web page**
+
+\*\*http\://localhost:8080\*\*
+
+# **Hello from Docker!**
+
+```
+curl http://localhost:8080
+```
+
+### **Step 8: Stop the container**
+
+```
+sudo docker stop my-nginx-container
+```
+
+### **Step 9: Remove the container**
+
+```
+sudo docker rm my-nginx-container
+
+sudo docker ps -a
+```
+
+### **Step 10: Final project structure**
+
+```
+Docker-Practical/
+│
+├── Dockerfile
+└── index.html
+```
+
