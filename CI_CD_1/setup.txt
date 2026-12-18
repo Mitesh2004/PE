@@ -1,0 +1,146 @@
+
+nano index.html
+Add the following code:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Web Project</title>
+</head>
+<body>
+    <h1>Welcome to CI/CD</h1>
+    <p>Deployed using Jenkins, Git and Apache.</p>
+</body>
+</html>
+
+
+Step 3: Initialize Git Repository
+git init
+git add .
+git commit -m "Initial web project"
+git branch -M main
+
+
+Step 4: Create GitHub Repository
+1. Open GitHub.
+2. Create a repository named CI-CD-Web-Project.
+3. Copy its HTTPS URL.
+Step 5: Connect GitHub Repository
+Replace the URL if necessary:
+git remote add origin https://github.com/Mitesh2004/CI-CD-Web-Project.git
+git push -u origin main
+
+
+Step 6: Check Apache Installation
+apache2 -v
+
+
+If Apache is not installed:
+sudo apt update
+sudo apt install apache2 -y
+
+Step 7: Start Apache Server
+sudo systemctl enable --now apache2
+
+Check status:
+sudo systemctl status apache2
+
+Step 8: Test Local HTTP Server
+Open your browser:
+http://localhost
+
+
+
+Step 9: Configure Apache Permissions
+sudo chown -R jenkins:www-data /var/www/html
+sudo chmod -R 775 /var/www/html
+
+
+Step 10: Open Jenkins
+http://localhost:8080
+
+
+Step 11: Create Jenkins Job
+1. Click New Item.
+2. Enter CI-CD-Web-Project.
+3. Select Freestyle project.
+4. Click OK.
+Step 12: Configure Git in Jenkins
+Under Source Code Management:
+- Select Git.
+- Repository URL:
+https://github.com/Mitesh2004/CI-CD-Web-Project.git
+
+
+- Credentials: None (public repository).
+- Branch Specifier:
+*/main
+
+
+Step 13: Configure Build and Deployment
+Under Build Steps:
+1. Click Add build step.
+2. Select Execute shell.
+3. Enter:
+echo "Starting CI Process"
+
+sudo cp index.html /var/www/html/index.html
+
+Important: Before using sudo cp, configure passwordless permission for this specific deployment command.
+****
+Run:
+sudo visudo -f /etc/sudoers.d/jenkins-deploy
+
+
+Add:
+jenkins ALL=(root) NOPASSWD: /usr/bin/cp
+
+
+Save and exit. Then verify:
+sudo visudo -c
+****
+
+Step 14: Save Jenkins Configuration
+Click Save.
+Step 15: Execute Jenkins Build
+1. Open CI-CD-Web-Project.
+2. Click Build Now.
+3. Open Build History.
+4. Click the latest build.
+5. Select Console Output.
+Expected output:
+Starting CI Process
+Checking HTML file
+HTML file found successfully
+Starting CD Process
+Website deployed successfully
+CI/CD Completed Successfully
+Finished: SUCCESS
+
+
+Step 16: Verify Website
+Open your browser:
+http://localhost
+
+
+Your deployed HTML website should appear.
+Step 17: Test Continuous Integration and Deployment
+Modify your HTML file:
+nano index.html
+
+
+Change the heading:
+<h1>My Website Updated Through CI/CD</h1>
+
+
+Commit and push:
+git add .
+git commit -m "Updated website"
+git push
+
+
+Then:
+1. Open Jenkins.
+2. Click Build Now.
+3. Wait for the build to finish.
+4. Refresh http://localhost.
+5. Verify the updated website.
