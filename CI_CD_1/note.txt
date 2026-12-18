@@ -1,0 +1,2 @@
+Applying CI/CD Principles to Web Development Using Jenkins, Git, and Local HTTP Server (e.g., Apache or
+Nginx).
