@@ -1,0 +1,14 @@
+Git and GitHub Repository Management.
+
+Task 1: Repository Setup and Initial Commit
+●Set up a local Git repository and create a file named project.md with a brief
+description of a hypothetical project.
+● Initialize the repository, add project.md, commit the changes, and push to a GitHub
+repository.
+
+Task 2: Branching and Merging
+● Create a new branch called feature-branch and make additional changes to
+project.md.
+● Commit the changes in the feature-branch, switch back to main, and merge
+feature-branch into main.
+● Push the updated main branch to GitHub, ensuring the merge is reflected.
