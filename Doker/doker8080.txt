@@ -1,0 +1,120 @@
+## **1. Navigate to project directory**
+```
+cd ~/Desktop/CLG/DevOps/Offline/Docker-HTML
+```
+## **2. Remove old containers**
+```
+sudo docker ps -a
+
+sudo docker rm -f hello-container
+
+sudo docker ps -a
+
+sudo docker rm -f CONTAINER_NAME
+```
+
+## **3. Check whether port 8080 is free**
+```
+sudo ss -tulpn | grep :8080
+```
+
+If there is no output, port 8080 is free.
+
+If another application is using it, stop that application before proceeding.
+
+## **4. Create HTML application**
+```
+nano index.html
+```
+Add:
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello World Docker</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <h2>Welcome to Docker</h2>
+    <p>This application is running inside an Nginx container.</p>
+</body>
+</html>
+```
+Save: `Ctrl + O` → Enter → `Ctrl + X`.
+
+## **5. Create Dockerfile**
+```
+nano Dockerfile
+```
+Add:
+```
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+Save the file.
+
+## **6. Build Docker image**
+```
+sudo docker build -t hello-world-web .
+```
+## **7. Tag Docker image**
+```
+sudo docker tag hello-world-web:latest hello-world-web:v1
+
+sudo docker images
+```
+
+## **8. Run Docker container**
+
+```
+sudo docker run -d -p 8080:80 --name hello-container hello-world-web:v1
+```
+
+## **9. Verify deployment**
+
+```
+sudo docker ps
+```
+
+## **10. Open the application**
+
+```
+curl http://localhost:8080
+```
+
+## **11. Stop and remove after practical**
+
+```
+sudo docker stop hello-container
+
+sudo docker rm hello-container
+```
+
+## **Complete command revision**
+
+Run these commands in sequence for a fresh deployment:
+
+```
+cd ~/Desktop/CLG/DevOps/Offline/Docker-HTML
+
+# Remove old container if it exists
+sudo docker rm -f hello-container
+
+# Build image
+sudo docker build -t hello-world-web .
+
+# Tag image
+sudo docker tag hello-world-web:latest hello-world-web:v1
+
+# Run container
+sudo docker run -d -p 8080:80 --name hello-container hello-world-web:v1
+
+# Verify
+sudo docker ps
+
+# Test
+curl http://localhost:8080
+```
+http://localhost:8080
+

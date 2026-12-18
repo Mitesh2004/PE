@@ -1,0 +1,226 @@
+## **1. Create the project directory**
+
+Open the terminal:
+```
+mkdir -p ~/Desktop/CLG/DevOps/Offline/Docker-Practical
+cd ~/Desktop/CLG/DevOps/Offline/Docker-Practical
+```
+
+Create the following project structure:
+
+Docker-Practical/
+│
+├── app.py
+├── requirements.txt
+└── Dockerfile
+
+
+## **2. Create a basic Python application**
+```
+nano app.py
+```
+Add:
+```
+from flask import Flask
+app = Flask(__name__)
+@app.route('/')
+def home():    
+    return """    <h1>Hello from Docker!</h1>    <p>My first containerized application.</p>    <p>DevOps Practical - Docker</p>    """
+if __name__ == '__main__':    
+    app.run(host='0.0.0.0', port=5000)
+```
+Save using `Ctrl + O`, Enter, and `Ctrl + X`.
+
+## **3. Create requirements.txt**
+
+```
+nano requirements.txt
+```
+Add:
+```
+Flask
+```
+Save the file.
+## **4. Create Dockerfile**
+
+```
+nano Dockerfile
+```
+
+Add:
+
+```
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]
+```
+
+Save the file.
+
+## **5. Build the Docker image**
+
+Make sure you are inside the project directory:
+
+```
+cd ~/Desktop/CLG/DevOps/Offline/Docker-Practical
+```
+
+Build the image:
+
+```
+sudo docker build -t my-python-app:1.0 .
+```
+
+Explanation:
+
+- `docker build` – Builds a Docker image.
+- `-t` – Assigns a name and tag.
+- `my-python-app:1.0` – Image name and version.
+- `.` – Uses the current directory as the build context.
+
+Expected result
+
+
+Successfully built <image-id>
+Successfully tagged my-python-app:1.0
+
+
+**Important:** The first build requires the `python:3.12-slim` base image and Flask package. If they aren't already available locally, Docker needs internet access to download them. Once downloaded, you can build again offline.
+
+## **6. Verify the Docker image**
+
+```
+sudo docker images
+```
+
+You should see:
+
+
+REPOSITORY       TAG       IMAGE ID
+my-python-app    1.0       <image-id>
+
+
+## **7. Deploy the application using Docker**
+
+Run the container:
+
+```
+sudo docker run -d -p 5000:5000 --name my-container my-python-app:1.0
+```
+
+Explanation:
+
+| Option              | Purpose                         |
+| ------------------- | ------------------------------- |
+| `-d`                | Run in background               |
+| `-p 5000:5000`      | Map host port to container port |
+| `--name`            | Assign container name           |
+| `my-python-app:1.0` | Docker image                    |
+
+## **8. Verify the running container**
+
+```
+sudo docker ps
+```
+
+Expected output:
+
+
+CONTAINER ID   IMAGE              STATUS
+xxxxxxxx       my-python-app:1.0  Up
+
+
+## **9. Test the deployed application**
+
+Open your browser:
+
+\*\*http\://localhost:5000\*\*
+
+You should see:
+
+# **Hello from Docker!**
+
+My first containerized application.
+
+DevOps Practical - Docker
+
+You can also test using the terminal:
+
+```
+curl http://localhost:5000
+```
+
+## **10. View container logs**
+
+```
+sudo docker logs my-container
+```
+
+## **11. Stop and remove the container**
+
+Stop:
+
+```
+sudo docker stop my-container
+```
+
+Remove:
+
+```
+sudo docker rm my-container
+```
+
+To remove the image:
+
+```
+sudo docker rmi my-python-app:1.0
+```
+
+## **12. Useful Docker commands**
+
+| Command                        | Purpose            |
+| ------------------------------ | ------------------ |
+| `docker images`                | List images        |
+| `docker ps`                    | Running containers |
+| `docker ps -a`                 | All containers     |
+| `docker start my-container`    | Start container    |
+| `docker stop my-container`     | Stop container     |
+| `docker logs my-container`     | View logs          |
+| `docker rm my-container`       | Remove container   |
+| `docker rmi my-python-app:1.0` | Remove image       |
+
+## **Practical workflow**
+
+**Python Application**
+
+app.py
+
+**Dockerfile**
+
+Application instructions
+
+**Docker Image**
+
+my-python-app:1.0
+
+**Docker Container**
+
+my-container
+
+Application deployed
+
+\*\*http\://localhost:5000\*\*
+
+**Practical completed:** You have created an application, written a Dockerfile, built an image, deployed a container, and tested the application.
+
+**Next:** We can perform a second Docker practical using Docker Compose, including running multiple containers.
