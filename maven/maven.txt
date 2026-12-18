@@ -1,0 +1,253 @@
+## **Step 1: Check Java and Maven**
+```
+java -version
+javac -version
+mvn -version
+
+sudo apt install maven -y
+```
+
+## **Step 2: Create Maven project directory**
+
+```
+mkdir Maven-Calculator
+cd Maven-Calculator
+
+mkdir -p src/main/java/com/example
+```
+
+## **Step 3: Create Java program**
+
+```
+nano src/main/java/com/example/App.java
+
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 20;
+
+        int sum = a + b;
+
+        System.out.println("Number 1: " + a);
+        System.out.println("Number 2: " + b);
+        System.out.println("Addition: " + sum);
+    }
+}
+```
+
+Save: `CTRL + O`, Enter, `CTRL + X`.
+
+## **Step 4: Create POM configuration file**
+```
+nano pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>Maven-Calculator</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+</project>
+
+```
+
+## **Step 5: Compile the project using Maven**
+
+```
+mvn compile
+```
+
+## **Step 6: Run the program**
+
+```
+java -cp target/classes com.example.App
+```
+
+## **Step 7: Create JAR file**
+
+```
+mvn package
+```
+
+## **Final project structure**
+
+```
+Maven-Calculator/
+│
+├── pom.xml
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── example/
+│                   └── App.java
+│
+└── target/
+    ├── classes/
+    │   └── com/example/App.class
+    │
+    └── Maven-Calculator-1.0.jar
+```
+
+## **Important Maven commands**
+
+| Command        | Purpose                 |
+| -------------- | ----------------------- |
+| `mvn validate` | Validate project        |
+| `mvn compile`  | Compile Java code       |
+| `mvn package`  | Generate JAR file       |
+| `mvn clean`    | Remove target folder    |
+| `mvn install`  | Install project locally |
+
+
+
+
+
+
+
+
+
+# **Maven Practical – Simple Java Project**
+## **Step 1: Create project**
+```
+mkdir Maven-Demo
+cd Maven-Demo
+
+mkdir -p src/main/java
+mkdir -p src/test/java
+```
+
+## **Step 2: Create Java program**
+```
+nano src/main/java/App.java
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello Maven!");
+    }
+}
+```
+
+## **Step 3: Create test program**
+
+```
+nano src/test/java/AppTest.java
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class AppTest {
+
+    @Test
+    void testAddition() {
+        assertEquals(30, 10 + 20);
+    }
+}
+```
+
+## **Step 4: Configure POM.xml**
+
+```
+nano pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.demo</groupId>
+    <artifactId>Maven-Demo</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
+
+```
+
+## **Step 5: Compile Java code**
+
+```
+mvn compile
+```
+
+## **Step 6: Run tests**
+
+```
+mvn test
+```
+
+
+## **Step 7: Generate JAR file**
+
+```
+mvn package
+```
+
+
+## **Step 8: Run Java program**
+
+Because our Java class is in the default package, execute:
+
+```
+java -cp target/classes App
+```
+
+Output:
+
+```
+Hello Maven!
+```
+
+## **Final project structure**
+
+```
+Maven-Demo/
+├── pom.xml
+├── src/
+│   ├── main/java/App.java
+│   └── test/java/AppTest.java
+└── target/
+    ├── classes/
+    ├── test-classes/
+    └── Maven-Demo-1.0.jar
+```
+
