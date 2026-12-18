@@ -1,0 +1,2 @@
+create a simple Java project using Maven. adding dependencies, and Configuring the project's POM file and
+compile code using maven tool.
