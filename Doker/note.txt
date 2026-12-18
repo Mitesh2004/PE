@@ -1,0 +1,9 @@
+Install Docker on your system and create a simple "Hello, World!" application using HTML. Create a
+Dockerfile to containerize the application, using an official web server image as the base. Build the Docker
+image, tag it, and run a container, making the application accessible on a local port (e.g.,
+http://localhost:8080).
+
+
+Containerize a basic application and deploy it using Docker.
+
+
