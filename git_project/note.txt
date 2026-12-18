@@ -1,1 +1,4 @@
-
+lips: 5.2, 20.2
+Create a simple project, push it to a remote repository on Github, and create a new branch. Merge this
+branch into the main branch and display a chronological history of commits.and Pull the changes on your
+local machine.
