@@ -1,0 +1,193 @@
+We will perform `push`, `branch`, `merge`, `log`, and `pull` exactly as in the practical.
+
+```
+mkdir Project Remote
+
+
+- `Project` – local working repository.
+- `Remote` – remote Git repository (local simulation).
+
+## **Step 2: Create a bare remote repository**
+
+```
+git init --bare Remote/Git-Branch-Practical.git
+```
+
+## **Step 3: Create a simple project**
+
+```
+cd Project
+
+```
+nano index.html
+```
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Git Practical</title>
+</head>
+<body>
+    <h1>Welcome to Git Practical</h1>
+    <p>This is my first Git project.</p>
+</body>
+</html>
+```
+
+## **Step 4: Initialize Git**
+
+```
+git init
+git branch -M main
+```
+
+Configure your identity:
+
+```
+git config user.name "Mitesh Gorad"
+git config user.email "miteshgorad.pli@gmail.com"
+```
+
+Add and commit:
+
+```
+git add .
+git commit -m "Initial project commit"
+```
+
+## **Step 5: Connect to the local remote repository**
+
+```
+git remote add origin ../Remote/Git-Branch-Practical.git
+
+
+```
+git push -u origin main
+```
+
+## **Step 6: Create a new branch**
+
+```
+git switch -c feature
+```
+
+Verify:
+
+```
+git branch
+```
+
+## **Step 7: Add a new file in the feature branch**
+
+```
+nano about.html
+```
+
+Paste:
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Project</title>
+</head>
+<body>
+    <h1>About My Project</h1>
+    <p>This file was created in the feature branch.</p>
+</body>
+</html>
+```
+
+Commit:
+
+```
+git add .
+git commit -m "Added about page"
+```
+
+## **Step 8: Push feature branch**
+
+```
+git push -u origin feature
+```
+
+## **Step 9: Merge feature into main**
+
+```
+git switch main
+```
+
+Merge:
+
+```
+git merge feature
+```
+
+```
+git push origin main
+```
+
+## **Step 10: Display chronological commit history**
+
+```
+git log --reverse --oneline
+```
+
+Display graphical history:
+
+```
+git log --graph --oneline --all --decorate
+```
+
+## **Step 11: Pull changes from remote**
+
+To demonstrate pulling, first switch to the main branch:
+
+```
+git pull origin main
+```
+
+Verify:
+
+```
+ls
+```
+
+Expected:
+
+```
+about.html
+index.html
+```
+
+## **Step 12: Verify final status**
+
+```
+git status
+```
+
+Expected:
+
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+
+
+## **Important offline vs online commands**
+
+| Operation         | Offline                              | Online     |
+| ----------------- | ------------------------------------ | ---------- |
+| Remote repository | Local bare repo                      | GitHub     |
+| Remote URL        | `../Remote/Git-Branch-Practical.git` | GitHub URL |
+| Push              | `git push`                           | `git push` |
+| Pull              | `git pull`                           | `git pull` |
+| Branch            | `git switch -c feature`              | Same       |
+| Merge             | `git merge feature`                  | Same       |
+| Commit history    | `git log`                            | Same       |
+
+
+
